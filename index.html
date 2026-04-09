@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ameesha Gupta – AI & Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400..700;1,400..700&family=Cedarville+Cursive&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Color Scheme */
+  --bg-cream: #fef9d8; 
+  --ink-red:  #e5362b;
+  --accent-blue: #2ba6cf;
+  --accent-yellow: #ffe77e;
+  --accent-pink: #fc8da1;
+  --accent-green: #AECF8E; 
+  --white: #ffffff;
+  --blackk: #000000;
+
+  /* Mapped to previous variable names to retain structure */
+  --cream: var(--bg-cream);
+  --ink:   var(--ink-red);
+  --red:   var(--ink-red);
+  --blue:  var(--accent-blue);
+  --navy:  var(--accent-blue);
+  --muted: var(--accent-blue);
+  --border: rgba(229, 54, 43, 0.2); 
+  
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'DM Sans', sans-serif;
+  --handwriting: 'Cedarville Cursive', cursive;/* Signature Font */
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ════════════════════════════════
+   NAV
+════════════════════════════════ */
+nav {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 300;
+  display: flex; align-items: center; justify-content: center; gap: 52px;
+  padding: 20px 48px;
+  background: transparent;
+}
+.nav-link {
+  font-family: var(--sans); font-size: 1rem; font-weight: 500;
+  color: var(--ink); text-decoration: none; opacity: 0.7; transition: opacity .2s;
+}
+.nav-link:hover { opacity: 1; }
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 100px 40px 80px;
+  position: relative;
+}
+
+/* Flowers */
+.flower-left-wrap {
+  position: absolute; left: -80px; top: 45%;
+  width: 490px; pointer-events: none;
+  animation: floatL 8s ease-in-out infinite;
+  z-index: 0;
+}
+.flower-right-wrap {
+  position: absolute; right: -100px; top: 55%;
+  width: 520px; pointer-events: none;
+  animation: floatR 10s  ease-in-out infinite;
+  z-index: 0;
+}
+.flower-left-spin, .flower-right-spin {
+  width: 100%; height: auto;
+  transform-origin: center center;
+  display: flex; align-items: center; justify-content: center;
+}
+.flower-left-wrap svg, .flower-right-wrap svg {
+  width: 100%; height: auto;
+  pointer-events: auto;
+}
+
+.tech-icon {
+  height: 24px;
+  width: auto;
+  vertical-align: middle; 
+  margin-right: 12px; 
+}
+
+/* Hover spin effect for non-hero flowers */
+.flower-grid-item svg, .exp-icon svg {
+  transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center center;
+  cursor: pointer;
+}
+.flower-grid-item:hover svg, .exp-icon:hover svg {
+  transform: rotate(360deg);
+}
+
+.hero-inner { position: relative; z-index: 10; max-width: 720px; }
+
+.hero-icon { margin: 0 auto 20px; display: block; animation: fadeUp .6s .05s both; }
+
+.hero-greeting {
+  font-size: 1.1rem; font-weight: 500; color: var(--ink);
+  margin-bottom: 14px;
+  opacity: 0; animation: fadeUp .7s .2s forwards;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 6.2vw, 5.8rem);
+  font-weight: 400; line-height: 1.1; letter-spacing: 0.02em;
+  margin-bottom: 26px;
+  color: #000000;
+  opacity: 0; animation: fadeUp .8s .35s forwards;
+}
+.hero-sub {
+  font-size: 1.15rem; font-weight: 500; color: var(--black-red); line-height: 1.6;
+  max-width: 520px; margin: 0 auto 36px;
+  opacity: 0; animation: fadeUp .8s .5s forwards;
+}
+.hero-cta {
+  display: inline-block; padding: 16px 40px;
+  background: var(--ink); color: var(--cream);
+  border-radius: 100px; font-size: 1.1rem; font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s, box-shadow .2s;
+  opacity: 0; animation: fadeUp .8s .65s forwards;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px var(--ink);
+}
+.hero-cta:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--ink); }
+
+/* ════════════════════════════════
+   MARQUEE BAR
+════════════════════════════════ */
+.marquee-bar {
+  border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  background: var(--white);
+  padding: 13px 0; overflow: hidden;
+}
+.marquee-track {
+  display: flex; white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--serif);
+  font-size: 1.1rem; color: var(--muted);
+  padding: 0 34px; flex-shrink: 0;
+}
+.marquee-track .dot { font-family: var(--sans); font-weight: 700; font-size: 0.8rem; color: var(--ink); padding: 0 4px; vertical-align: middle; }
+
+/* ════════════════════════════════
+   GALLERY — horizontal scroll strip
+════════════════════════════════ */
+.gallery-section-pinned {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding-top: 40px;
+}
+.gallery-header {
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  margin-bottom: 50px;
+}
+.gallery-header svg { display: block; }
+.gallery-label {
+  font-family: var(--serif); font-size: 1.8rem; font-weight: 400;
+}
+.gallery-track-container {
+  width: 100vw;
+  overflow: hidden;
+}
+.gallery-horizontal-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 48px;
+  width: max-content;
+  flex-wrap: nowrap;
+}
+.gallery-item {
+  flex-shrink: 0; border-radius: 18px; 
+  height: 400px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--ink);
+}
+.gallery-logo {
+  height: 140px; 
+  width: auto;
+  max-width: 80%; 
+  object-fit: contain; 
+}
+.gi-1  { width: 220px; background: var(--accent-pink); }
+.gi-2  { width: 340px; background: var(--accent-yellow); }
+.gi-3  { width: 560px; background: var(--white); }
+.gi-4  { width: 280px; background: var(--accent-blue); }
+.gi-5  { width: 260px; background: var(--accent-pink); }
+.gi-6  { width: 300px; background: var(--accent-yellow); }
+.gi-7  { width: 380px; background: var(--white); }
+.gi-8  { width: 240px; background: var(--accent-blue); }
+
+/* ════════════════════════════════
+   EXPERIENCE
+════════════════════════════════ */
+.work-section { padding: 40px 48px 100px; }
+
+.work-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 400; line-height: 1.08; letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+.work-subtitle {
+  font-size: 1.15rem; color: var(--muted); line-height: 1.5; font-weight: 500;
+  max-width: 550px; margin-bottom: 56px;
+}
+
+.experience-card {
+  border-radius: 24px; background: var(--accent-yellow);
+  border: 2px solid var(--ink);
+  padding: 40px; display: flex; gap: 40px;
+  align-items: flex-start;
+}
+.exp-icon {
+  width: 140px; height: 140px; flex-shrink: 0;
+  border-radius: 20px; display: flex; align-items: center; justify-content: center;
+  background: var(--accent-blue);
+  border: 2px solid var(--ink);
+}
+.exp-content { flex: 1; }
+.exp-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; flex-wrap: wrap; gap: 10px; }
+.exp-header h3 { font-family: var(--serif); font-size: 2.5rem; font-weight: 400; line-height: 1.1; margin: 0; letter-spacing: 0.02em; }
+.exp-date { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: var(--ink); }
+.exp-role { font-family: var(--sans); font-weight: 700; font-size: 1.1rem; color: var(--muted); margin-bottom: 20px; }
+.exp-desc { padding-left: 20px; color: var(--ink); font-size: 1rem; font-weight: 500;}
+.exp-desc li { margin-bottom: 8px; }
+
+/* ════════════════════════════════
+   SELECTED PROJECTS — POSTER STYLE
+════════════════════════════════ */
+.poster-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.poster-card {
+  border-radius: 32px;
+  border: 2px solid var(--ink);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 580px;
+  position: relative;
+  color: var(--ink);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s;
+}
+
+.poster-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--ink);
+}
+
+.poster-card.pink-bg { background: var(--accent-pink); }
+.poster-card.yellow-bg { background: var(--accent-yellow); }
+.poster-card.blue-bg { background: var(--accent-blue); color: var(--white); }
+
+.poster-card.full-width {
+  grid-column: 1 / -1;
+  min-height: 480px;
+}
+
+.poster-graphics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.poster-huge-text {
+  position: absolute;
+  font-family: var(--sans);
+  font-size: clamp(8rem, 15vw, 16rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+
+.mock-mobile {
+  position: absolute;
+  width: 180px;
+  height: 380px;
+  background: var(--bg-cream);
+  border: 2px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  overflow: hidden;
+}
+.mock-landscape {
+  position: absolute;
+  width: 380px;
+  height: 240px;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+}
+.mock-cloud {
+  position: absolute;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: 100px;
+}
+
+.poster-desc {
+  position: absolute;
+  bottom: 150px;
+  left: 40px;
+  max-width: 300px;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+  z-index: 2;
+}
+
+.poster-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: auto;
+  width: 100%;
+}
+
+.poster-meta h3 {
+  font-family: var(--serif);
+  font-size: 2.8rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.poster-tag {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-link-btn {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit; 
+  border: 1.5px solid currentColor;
+  padding: 4px 12px;
+  border-radius: 100px;
+  transition: transform 0.2s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.card-link-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.7;
+}
+
+.poster-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.poster-icon svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-origin: center center;
+}
+.poster-card:hover .poster-icon svg {
+  transform: rotate(360deg);
+}
+
+.case-study-bar {
+  border-radius: 20px; background: var(--accent-pink);
+  border: 2px solid var(--ink);
+  padding: 24px 28px;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  margin-top: 14px;
+}
+.case-study-bar p { font-size: 1.05rem; font-weight: 500; color: var(--ink); line-height: 1.5; max-width: 400px; }
+.case-study-btn {
+  flex-shrink: 0; padding: 14px 24px;
+  background: var(--ink); color: var(--cream);
+  border-radius: 100px; font-size: .9rem; font-weight: 500;
+  text-decoration: none; transition: transform .2s;
+  border: 2px solid var(--ink);
+}
+.case-study-btn:hover { transform: translateY(-2px); box-shadow: 4px 4px 0px var(--ink); }
+
+/* ════════════════════════════════
+   DRAGGABLE POLAROID SLIDER
+════════════════════════════════ */
+.drag-section {
+  padding: 60px 48px 40px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.drag-title {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 400; line-height: 1.1;
+  margin-bottom: 10px;
+}
+.drag-sub {
+  font-size: 1.15rem; font-weight: 500; color: var(--muted); line-height: 1.6; max-width: 480px; margin-bottom: 24px;
+}
+
+.drag-slider {
+  position: relative;
+  height: 470px; 
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 40px;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.drag-slider:active {
+  cursor: grabbing;
+}
+
+.drag-arc-line {
+  position: absolute;
+  width: 6000px; 
+  height: 6000px;
+  border: 2.0px dashed #3B3CFF; 
+  border-radius: 50%;
+  top: 50%; 
+  left: 50%; 
+  transform: translate(-50%, 0); 
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.8;
+}
+
+.polaroid-card {
+  position: absolute;
+  top: 50%; 
+  left: 50%;
+  width: 280px; 
+  height: 400px; 
+  border: 2.0px solid var(--blackk); 
+  padding: 24px 24px 120px 24px; 
+  box-shadow: 8px 8px 0px rgba(0,0,0,0.1); 
+  border-radius: 20px;
+  will-change: transform, z-index, opacity;
+}
+
+.pc-green { background: var(--accent-green); }
+.pc-pink { background: var(--accent-pink); }
+.pc-blue { background: var(--accent-blue); }
+.pc-yellow { background: var(--accent-yellow); }
+.pc-white { background: var(--white); }
+
+.polaroid-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px; 
+  border: 1.5px solid var(--blackk); 
+  background: var(--white);
+  pointer-events: none; 
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 30px;
+  right: 26px;
+  font-family: var(--handwriting);
+  font-size: 1.25rem; 
+  color: var(--blackk);
+  pointer-events: none;
+  line-height: 1;
+  transform: rotate(-4deg); 
+}
+
+/* ════════════════════════════════
+   DYNAMIC TAGLINE & INSTRUCTION
+════════════════════════════════ */
+.dynamic-tagline-wrapper {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  height: 70px; 
+  min-height: 160px;
+  will-change: opacity; 
+}
+
+.dynamic-tagline-wrapper h3 {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  color: var(--blackk); 
+  margin-bottom: 2px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.dynamic-tagline-wrapper p {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--blackk);
+  opacity: 0.7;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.drag-instruction {
+  text-align: center;
+  font-family: var(--sans);
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 20px;
+  animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+/* ════════════════════════════════
+   ABOUT / SCRAPBOOK (REDESIGNED)
+════════════════════════════════ */
+.about-scrapbook { padding: 40px 48px 120px; overflow: hidden; }
+.scrapbook-container { display: flex; gap: 80px; max-width: 1200px; margin: 0 auto; align-items: flex-start; }
+
+.new-badge-container {
+  position: relative; width: 340px; flex-shrink: 0;
+  display: flex; flex-direction: column; align-items: center; margin-top: 40px;
+}
+.badge-clip { position: absolute; top: -35px; z-index: 20; left: 50%; transform: translateX(-50%); }
+.new-badge {
+  background: var(--white); border: 3px solid var(--ink); 
+  border-radius: 32px; padding: 40px 24px 30px; width: 100%;
+  box-shadow: 12px 12px 0px var(--ink); 
+  position: relative;
+  transform: rotate(-5deg); 
+}
+.badge-inner {
+  background: var(--accent-green); border: 2.5px solid var(--ink); 
+  border-radius: 20px; padding: 10px; position: relative;
+  display: flex; flex-direction: column; align-items: center; margin-bottom: 24px;
+}
+.photo-wrapper {
+  width: 100%; aspect-ratio: 1/1.1; border-radius: 16px; overflow: hidden;
+  background: var(--bg-cream); border: 2px solid var(--ink); 
+}
+.photo-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.hello-bubble {
+  position: absolute; top: -10px; right: -15px;
+  background: var(--accent-pink); border: 2.5px solid var(--ink); 
+  border-radius: 20px; padding: 4px 14px; font-family: var(--sans);
+  font-weight: 700; font-size: 1.1rem; color: var(--ink); 
+  box-shadow: 3px 3px 0 var(--ink); z-index: 3;
+}
+.name-pill {
+  position: absolute; bottom: -15px;
+  background: var(--white); border: 2.5px solid var(--ink); 
+  border-radius: 8px; padding: 6px 24px; width: 80%;
+  text-align: center; color: var(--ink); font-family: var(--sans);
+  font-weight: 700; font-size: 1.1rem; box-shadow: 3px 3px 0 var(--ink);
+}
+.badge-info { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; margin-top: 10px; }
+.info-col { display: flex; flex-direction: column; gap: 4px; }
+.info-label { font-family: var(--sans); font-size: 0.75rem; font-weight: 700; color: var(--ink); letter-spacing: 0.05em; text-transform: uppercase; }
+.info-value { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+.scrapbook-content { flex: 1; display: flex; flex-direction: column; gap: 24px; }
+.scrapbook-title {
+  font-family: var(--serif); font-size: clamp(3rem, 5vw, 6rem); font-style: italic; color: var(--ink);
+  letter-spacing: -0.01em; margin-bottom: 0px; line-height: 1; font-weight: 700;
+}
+.scrapbook-bio {
+  background: var(--accent-pink); border: 3.5px solid var(--ink); border-radius: 24px; 
+  padding: 30px 40px; font-size: 1.25rem; font-weight: 500; color: var(--ink); 
+  box-shadow: 6px 6px 0 var(--ink); line-height: 1.5;
+}
+
+.about-grid-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 24px; }
+.about-box {
+  background: transparent; border: 2.5px solid var(--ink); border-radius: 20px; 
+  padding: 24px;
+}
+.about-box h3 {
+  font-family: var(--sans); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.05em;
+  margin-bottom: 20px; color: var(--ink); text-transform: uppercase; opacity: 0.7;
+}
+
+.edu-list { list-style: none; display: flex; flex-direction: column; gap: 24px; }
+.edu-item { display: flex; gap: 12px; align-items: flex-start; }
+.edu-star { color: var(--accent-blue); flex-shrink: 0; margin-top: 4px; }
+.edu-content strong { display: block; font-family: var(--sans); color: var(--ink); font-size: 1.15rem; line-height: 1.2; margin-bottom: 4px; }
+.edu-content span { font-size: 1rem; color: var(--accent-blue); font-weight: 700; }
+.edu-tag { 
+  display: inline-block; border: 1.5px solid var(--ink); 
+  padding: 2px 10px; border-radius: 100px; font-size: 0.85rem; font-weight: 700; 
+  color: var(--ink); background: var(--accent-yellow); margin-left: 8px;
+}
+
+.right-boxes { display: flex; flex-direction: column; gap: 24px; }
+.pill-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+.scrap-pill {
+  padding: 10px 22px; border: 2.5px solid var(--ink); border-radius: 100px;
+  font-size: 1rem; font-weight: 700; color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* AI CHAT CSS WIDGET */
+#aiChatWindow.open { display: flex !important; }
+#aiChatBtn:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--ink) !important; }
+.chat-msg { padding: 12px 16px; border-radius: 16px; font-family: var(--sans); font-size: 0.95rem; line-height: 1.4; max-width: 85%; }
+.chat-msg.model { background: var(--white); border: 2px solid var(--ink); color: var(--ink); align-self: flex-start; border-bottom-left-radius: 4px; }
+.chat-msg.user { background: var(--accent-blue); border: 2px solid var(--ink); color: var(--white); align-self: flex-end; border-bottom-right-radius: 4px; }
+.chat-msg.error { background: var(--accent-pink); border: 2px solid var(--ink); text-align: center; align-self: center; width: 100%; color: var(--ink); font-weight: 700;}
+.typing-indicator { display: flex; gap: 4px; padding: 4px; justify-content: center; align-items: center; }
+.typing-indicator span { width: 6px; height: 6px; background: var(--ink); border-radius: 50%; animation: bounce 1.4s infinite ease-in-out both; }
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+/* CTA — BIG BLUE */
+.cta-section { padding: 0 48px 0; margin-bottom: 0; }
+.cta-card {
+  border-radius: 28px; background: var(--accent-blue);
+  border: 2px solid var(--ink);
+  color: var(--white); padding: 70px 48px 56px;
+  text-align: center; position: relative; overflow: hidden;
+  box-shadow: 8px 8px 0px var(--ink);
+}
+.cta-icon { margin: 0 auto 28px; display: block; stroke: var(--white); }
+.cta-small { font-family: var(--sans); font-weight: 700; font-size: 1.2rem; margin-bottom: 16px; }
+.cta-big {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 400; line-height: .95;
+}
+.cta-big a { color: var(--white); text-decoration: none; transition: opacity .2s; }
+.cta-big a:hover { opacity: .8; }
+
+.footer-links-row {
+  display: flex; justify-content: center; gap: 10px;
+  padding: 40px 48px;
+}
+.footer-pill {
+  padding: 16px 28px;
+  background: var(--white); border-radius: 100px;
+  border: 2px solid var(--ink);
+  font-size: 1rem; font-weight: 700; color: var(--ink);
+  text-decoration: none; transition: transform .2s;
+  box-shadow: 3px 3px 0px var(--ink);
+}
+.footer-pill:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--ink); }
+
+/* FLOWER FOOTER */
+.flower-footer { padding: 20px 32px 60px; position: relative; }
+.flower-grid {
+  display: grid; grid-template-columns: repeat(11, 1fr);
+  gap: 18px; position: relative;
+}
+.flower-grid-item { display: flex; align-items: center; justify-content: center; }
+.tagline-cell {
+  grid-column: span 3; font-family: var(--serif); font-style: italic;
+  font-size: 2.2rem; line-height: 1.2; text-align: center;
+  color: var(--ink); padding: 8px;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: -0.01em; 
+}
+
+/* ════════════════════════════════
+   ANIMATIONS
+════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes floatL {
+  0%,100% { transform: translateY(-53%); }
+  50%      { transform: translateY(-58%); }
+}
+@keyframes floatR {
+  0%,100% { transform: translateY(-47%); }
+  50%      { transform: translateY(-43%); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .7s cubic-bezier(.23,1,.32,1), transform .7s cubic-bezier(.23,1,.32,1);
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media (max-width: 900px) {
+  .flower-left-wrap { width: 240px; left: -60px; }
+  .flower-right-wrap { width: 260px; right: -60px; }
+  .hero { padding: 100px 24px 60px; }
+  .work-section, .drag-section, .about-scrapbook, .cta-section { padding-left: 24px; padding-right: 24px; }
+  .poster-grid { grid-template-columns: 1fr; }
+  .poster-card { min-height: 520px; }
+  .poster-huge-text { font-size: clamp(6rem, 20vw, 10rem); }
+  
+  .experience-card { flex-direction: column; padding: 32px 24px; gap: 24px; }
+  .exp-icon { width: 100px; height: 100px; }
+  .exp-header { flex-direction: column; gap: 4px; }
+  
+  /* Mobile scaling for cards */
+  .drag-slider { height: 460px; }
+  .polaroid-card { width: 240px; height: 340px; padding: 16px 16px 80px 16px; }
+  .drag-arc-line { display: none; }
+  
+  .scrapbook-container { flex-direction: column; align-items: center; gap: 40px; }
+  .about-grid-layout { grid-template-columns: 1fr; }
+  
+  .footer-links-row { flex-wrap: wrap; }
+  .flower-grid { grid-template-columns: repeat(5,1fr); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#experience" class="nav-link">experience</a>
+  <a href="#work" class="nav-link">projects</a>
+  <a href="#" style="text-decoration: none;">
+    <svg width="140" height="48" viewBox="0 0 140 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="5" y="36" font-family="var(--serif)" font-style="italic" font-size="34" fill="var(--ink)" letter-spacing="-0.02em">ameesha.</text>
+    </svg>
+  </a>
+  <a href="#about" class="nav-link">about</a>
+  <a href="#contact" class="nav-link">contact</a>
+</nav>
+
+<section class="hero">
+  <div class="flower-left-wrap">
+    <div class="flower-left-spin">
+      <svg viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(240,250)">
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(0) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(45) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(90) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(135) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(180) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(225) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(270) translate(0,-118)"/>
+          <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(315) translate(0,-118)"/>
+          <ellipse rx="76" ry="62" fill="#ffe77e"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="flower-right-wrap">
+    <div class="flower-right-spin">
+      <svg viewBox="0 0 510 530" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(255,265)">
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(0) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(40) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(80) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(120) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(160) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(200) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(240) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(280) translate(0,-122)"/>
+          <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(320) translate(0,-122)"/>
+          <circle r="63" fill="#e5362b"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <svg class="hero-icon" width="52" height="32" viewBox="0 0 52 32" fill="none">
+      <path d="M3 30C3 15 13 3 26 3C39 3 49 15 49 30" stroke="#00a0d6" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M9 30C9 18 17 9 26 9C35 9 43 18 43 30" stroke="#AECF8E" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M15 30C15 21 20 15 26 15C32 15 37 21 37 30" stroke="#fc8da1" stroke-width="2.6" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-greeting">Hi, I'm Ameesha Gupta</p>
+    <h1>Software engineer building intelligent systems</h1>
+    <p class="hero-sub">I bridge complex AI-driven backend logic with responsive React frontends to build secure, scalable applications.</p>
+    <a href="#contact" class="hero-cta">Contact Me</a>
+  </div>
+</section>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span> Artificial Intelligence</span><span class="dot">◆</span>
+    <span> Machine Learning</span><span class="dot">◆</span>
+    <span>React & Node.js</span><span class="dot">◆</span>
+    <span> Python</span><span class="dot">◆</span>
+    <span>PostgreSQL</span><span class="dot">◆</span>
+    <span> Artificial Intelligence</span><span class="dot">◆</span>
+    <span> Machine Learning</span><span class="dot">◆</span>
+    <span>React & Node.js</span><span class="dot">◆</span>
+    <span> Python</span><span class="dot">◆</span>
+    <span>PostgreSQL</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<section class="gallery-section-pinned" id="gallery-pin">
+  <div class="gallery-header">
+    <svg width="52" height="58" viewBox="0 0 52 58" fill="none">
+      <rect x="6" y="18" width="40" height="34" rx="6" stroke="var(--ink)" stroke-width="2.4" fill="none"/>
+      <path d="M18 18 C18 11 34 11 34 18" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <circle cx="20" cy="32" r="3" fill="var(--ink)"/>
+      <circle cx="32" cy="32" r="3" fill="var(--ink)"/>
+    </svg>
+    <p class="gallery-label">The Tech Stack Sandbox</p>
+  </div>
+
+  <div class="gallery-track-container">
+    <div class="gallery-horizontal-track" id="gallery-track">
+      <div class="gallery-item gi-1"><img src="./javalogo-removebg-preview.png" alt="Java" class="gallery-logo"></div>
+      <div class="gallery-item gi-2"><img src="./htmllogo-removebg-preview.png" alt="HTML" class="gallery-logo"></div>
+      <div class="gallery-item gi-3"><img src="./csslogo-removebg-preview (2).png" alt="CSS" class="gallery-logo"></div>
+      <div class="gallery-item gi-4"><img src="./jslogo.png" alt="JS" class="gallery-logo"></div>
+      <div class="gallery-item gi-5"><img src="./reactjslogo-removebg-preview.png" alt="React" class="gallery-logo"></div>
+      <div class="gallery-item gi-6"><img src="./cpplogo.png" alt="C++" class="gallery-logo"></div>
+      <div class="gallery-item gi-7"><img src="./oraclelogo.webp" alt="Oracle" class="gallery-logo"></div>
+      <div class="gallery-item gi-8"><img src="./pythonlogo.png" alt="Python" class="gallery-logo"></div>
+      <div class="gallery-item gi-1"><img src="./supabaselogo-removebg-preview.png" alt="Supabase" class="gallery-logo"></div>
+      <div class="gallery-item gi-2"><img src="./nodejslogo-removebg-preview.png" alt="Node" class="gallery-logo"></div>
+      <div class="gallery-item gi-3"><img src="./awslogo-removebg-preview.png" alt="AWS" class="gallery-logo"></div>
+      <div class="gallery-item gi-1"><img src="./figmalogo-removebg-preview.png" alt="Figma" class="gallery-logo"></div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="experience" style="padding-bottom: 20px;">
+  <h2 class="work-title reveal">Where I've worked</h2>
+  <p class="work-subtitle reveal">Applying my skills in real-world environments to build better products.</p>
+
+  <div class="experience-card reveal">
+    <div class="exp-icon">
+      <svg width="60" height="60" viewBox="-5 -5 70 70">
+        <g transform="translate(30,30)">
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(0) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(45) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(90) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(135) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(180) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(225) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(270) translate(0,-14)"/>
+          <ellipse rx="11" ry="19" fill="#fc8da1" transform="rotate(315) translate(0,-14)"/>
+          <circle r="9" fill="#00a0d6"/>
+        </g>
+      </svg>
+    </div>
+    <div class="exp-content">
+      <div class="exp-header">
+        <h3>Queues</h3>
+        <span class="exp-date">June 2025 – Dec 2025</span>
+      </div>
+      <div class="exp-role">Frontend & UI/UX Intern</div>
+      <ul class="exp-desc">
+        <li>Developed 15+ frontend components using React, improving user engagement by 25% through optimized UI/UX workflows.</li>
+        <li>Architected high-fidelity designs in Figma, reducing design-to-development handoff time by 30%.</li>
+        <li>Streamlined version control using Git, decreasing merge conflicts by 15% across collaborative team sprints.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work" style="padding-top: 40px;">
+  <h2 class="work-title reveal">Selected Projects</h2>
+  <p class="work-subtitle reveal">Building everything from high-performance machine learning models to fully integrated real-time web applications. Here are a few technical challenges I've tackled.</p>
+
+  <div class="poster-grid reveal">
+    <div class="poster-card pink-bg">
+      <div class="poster-graphics">
+        <div class="mock-cloud" style="width: 130px; height: 64px; top: 120px; left: -40px;"></div>
+        <div class="mock-cloud" style="width: 90px; height: 46px; top: 320px; right: 20px;"></div>
+        <div class="mock-mobile" style="top: -10px; left: 55%; transform: translateX(-50%) rotate(-4deg); z-index: 2;">
+          <div style="width: 100%; height: 90px; background: var(--accent-blue); border-bottom: 2px solid var(--blackk); border-radius: 12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
+             <span style="font-family:var(--serif); color:var(--white); font-size:1.4rem;">Map View</span>
+          </div>
+          <div style="width: 80%; height: 24px; background: var(--accent-pink); border: 2px solid var(--blackk); border-radius: 8px; margin-top: 24px;"></div>
+          <div style="width: 60%; height: 24px; background: var(--accent-yellow); border: 2px solid var(--blackk); border-radius: 8px; margin-top: 12px;"></div>
+          <div style="width: 80%; height: 80px; background: var(--white); border: 2px solid var(--blackk); border-radius: 12px; margin-top: auto; margin-bottom: 16px;"></div>
+        </div>
+        <div class="mock-mobile" style="top: 240px; left: -10%; transform: rotate(8deg); z-index: 1; background: var(--accent-green); height: 260px;">
+          <div style="width: 100%; height: 60px; background: var(--white); border-bottom: 2px solid var(--blackk); border-radius: 12px 12px 0 0;"></div>
+        </div>
+      </div>
+      <div class="poster-desc" style="color: var(--blackk);">
+        A geospatial zero-trust ecosystem featuring multi-factor authentication and haversine calculations.
+      </div>
+      <div class="poster-footer">
+        <div class="poster-meta">
+          <h3>Shield</h3>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span class="poster-tag" style="color: var(--white);">Geospatial, Security</span>
+            <a href="https://github.com/ameesha1524/Women-Safety-App" target="_blank" class="card-link-btn">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="poster-icon">
+          <svg viewBox="-10 -10 120 120"><g transform="translate(50,50)"><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(0) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(45) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(90) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(135) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(180) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(225) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(270) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffffff" transform="rotate(315) translate(0,-24)"/><circle r="16" fill="#ffe77e"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-card yellow-bg">
+      <div class="poster-graphics">
+        <div class="poster-huge-text" style="top: 10px; left: 20px; color: var(--accent-blue);">a i</div>
+        <div class="poster-huge-text" style="top: 150px; left: 160px; color: var(--red);">m l</div>
+        <div class="mock-landscape" style="width: 200px; height: 120px; bottom: 30%; right: -20px; transform: rotate(-5deg); background: var(--bg-cream);">
+          <div style="padding: 16px; border-bottom: 2px solid var(--blackk); background: var(--accent-pink); font-family: var(--sans); font-weight: 700;">Dashboard</div>
+          <div style="display: flex; gap: 10px; padding: 16px;">
+             <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-blue); border: 2px solid var(--blackk);"></div>
+             <div style="flex: 1; height: 16px; border-radius: 8px; background: var(--white); border: 2px solid var(--blackk); margin-top: 12px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="poster-desc">
+        High-performance machine learning ensemble system predicting educational outcomes with 94% accuracy.
+      </div>
+      <div class="poster-footer">
+        <div class="poster-meta">
+          <h3>EduPredict</h3>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span class="poster-tag" style="color: var(--accent-blue);">Python, PostgreSQL</span>
+            <a href="https://github.com/ameesha1524/Student-Performance-Prediction" target="_blank" class="card-link-btn">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="poster-icon">
+          <svg viewBox="-10 -10 120 120"><g transform="translate(50,50)"><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(0) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(60) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(120) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(180) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(240) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#00a0d6" transform="rotate(300) translate(0,-24)"/><circle r="16" fill="#fc8da1"/></g></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="poster-card full-width blue-bg">
+      <div class="poster-graphics">
+        <div class="mock-landscape" style="top: 50px; right: 5%; width: 440px; height: 320px; transform: rotate(3deg); background: var(--bg-cream);">
+          <div style="display:flex; justify-content:space-between; padding: 16px 24px; border-bottom: 2px solid var(--blackk); background: var(--white);">
+            <div style="font-family: var(--serif); font-size: 1.4rem; color: var(--blackk);">Storefront</div>
+            <div style="width: 80px; height: 24px; border-radius: 12px; background: var(--accent-yellow); border: 2px solid var(--blackk);"></div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px;">
+            <div style="height: 100px; background: var(--accent-pink); border-radius: 16px; border: 2px solid var(--blackk);"></div>
+            <div style="height: 100px; background: var(--accent-green); border-radius: 16px; border: 2px solid var(--blackk);"></div>
+            <div style="height: 100px; background: var(--accent-blue); border-radius: 16px; border: 2px solid var(--blackk);"></div>
+            <div style="height: 100px; background: var(--accent-yellow); border-radius: 16px; border: 2px solid var(--blackk);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="poster-desc" style="color: var(--white); opacity: 0.9; max-width: 340px;">
+        A real-time, responsive E-commerce SPA built with secure authentication and dynamic cart components.
+      </div>
+      <div class="poster-footer">
+        <div class="poster-meta">
+          <h3 style="color: var(--white);">Cake Factory</h3>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span class="poster-tag" style="color: var(--accent-yellow);">React 18, Supabase</span>
+            <a href="https://github.com/ameesha1524/Cake-Factory-E-commerce-project-" target="_blank" class="card-link-btn">GitHub ↗</a>
+          </div>
+        </div>
+        <div class="poster-icon">
+          <svg viewBox="-10 -10 120 120"><g transform="translate(50,50)"><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(0) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(45) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(90) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(135) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(180) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(225) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(270) translate(0,-24)"/><ellipse rx="16" ry="32" fill="#ffe77e" transform="rotate(315) translate(0,-24)"/><circle r="16" fill="#e5362b"/></g></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="case-study-bar reveal">
+    <p>Check out my GitHub for detailed repositories, source code, and full project documentation.</p>
+    <a href="https://github.com/ameesha1524" target="_blank" class="case-study-btn">View GitHub</a>
+  </div>
+</section>
+
+<section class="drag-section" id="interests">
+  <h2 class="drag-title reveal">Snapshots of life</h2>
+  <p class="drag-sub reveal">Drag to explore my world outside of VS Code—from desk setups to late night coffee.</p>
+  
+  <div class="drag-slider reveal" id="polaroidSlider">
+    <div class="drag-arc-line"></div>
+    <div class="polaroid-card pc-blue" data-title="Photography" data-desc="Photography shapes the way I see the world—and that carries into my coding. It’s taught me attention to detail, composition, and creativity, helping me build interfaces and experiences that aren’t just functional, but visually meaningful too."><img src="./assets/sky.jpeg" alt="Photography" class="polaroid-img"><div class="polaroid-caption">Photography</div></div>
+    <div class="polaroid-card pc-white" data-title="Music Obsession" data-desc="Music is my go-to when I need to lock in—especially while coding. It blocks out the noise, clears my head, and somehow makes everything flow better, like my thoughts and the code are moving in sync."><img src="./assets/music.jpeg" alt="Music" class="polaroid-img"><div class="polaroid-caption">Music</div></div>
+    <div class="polaroid-card pc-yellow" data-title="Fueling the Code" data-desc="During exam season, coffee stops being just a drink and becomes my lifeline—right there with me through late-night revisions, early morning panic, and endless notes."><img src="./assets/coffeee.jpg" alt="Coffee" class="polaroid-img"><div class="polaroid-caption">I <3 Cappuccino</div></div>
+    <div class="polaroid-card pc-green" data-title="Late Nights" data-desc="In my free time, you’ll probably find me on Valorant, but gaming has been my comfort long before that—growing up playing classics like Contra, Tekken, and Super Mario, it’s always been my escape and my way to unwind"><img src="./assets/flappybird.jpeg" alt="Gaming" class="polaroid-img"><div class="polaroid-caption">Gaming</div></div>
+    <div class="polaroid-card pc-pink" data-title="My Workspace" data-desc="My desk might look messy to anyone else, but to me, it’s where everything comes together—ideas, code, creativity, and a little bit of chaos that just works."><img src="./assets/laptop setup.jpg" alt="Workspace" class="polaroid-img"><div class="polaroid-caption">My little Workstation</div></div>
+  </div>
+
+  <div class="dynamic-tagline-wrapper reveal">
+    <h3 id="dynTitle"></h3>
+    <p id="dynDesc"></p>
+  </div>
+  
+  
+</section>
+
+<section class="about-scrapbook" id="about">
+  <div class="scrapbook-container reveal">
+    <div class="new-badge-container">
+      <div class="badge-clip">
+        <svg width="40" height="60" viewBox="0 0 30 50" fill="none">
+          <rect x="5" y="0" width="20" height="15" rx="4" fill="var(--ink)"/>
+          <path d="M10 15 V 30 C 10 40, 20 40, 20 30 V 15" stroke="var(--ink)" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+      <div class="new-badge">
+        <div class="badge-inner">
+          <div class="photo-wrapper">
+            <img src="./pfp.jpeg" alt="Ameesha Gupta">
+          </div>
+          <div class="hello-bubble">hello!</div>
+          <div class="name-pill">Ameesha Gupta</div>
+        </div>
+        <div class="badge-info">
+          <div class="info-col">
+            <span class="info-label">NICKNAME</span>
+            <span class="info-value">Ameesha</span>
+          </div>
+          <div class="info-col">
+            <span class="info-label">LOCATION</span>
+            <span class="info-value">Vellore, India</span>
+          </div>
+          <div class="info-col" style="margin-top: 10px;">
+            <span class="info-label">POSITION</span>
+            <span class="info-value">Student</span>
+          </div>
+          <div class="info-col" style="margin-top: 10px;">
+            <span class="info-label">UNIVERSITY</span>
+            <span class="info-value">VIT '27</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scrapbook-content">
+      <h2 class="scrapbook-title">Behind the terminal</h2>
+      <div class="scrapbook-bio">
+        I'm a Pre-final year Computer Science Engineering student from India who loves bringing robust AI-driven logic and seamless React interfaces to life! I see myself as a curious, detail-oriented engineer who enjoys building secure, scalable applications.
+      </div>
+
+      <div class="about-grid-layout">
+        <div class="about-box">
+          <h3>Education</h3>
+          <ul class="edu-list">
+            <li class="edu-item">
+              <div class="edu-star">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>
+              </div>
+              <div class="edu-content">
+                <strong>Vellore Institute of Technology</strong>
+                <span>B.Tech CSE <span class="edu-tag">2023 - 2027</span></span>
+              </div>
+            </li>
+            <li class="edu-item">
+              <div class="edu-star">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>
+              </div>
+              <div class="edu-content">
+                <strong>Heritage Int. School</strong>
+                <span>Class XII (CBSE) <span class="edu-tag">2020 - 2022</span></span>
+              </div>
+            </li>
+            <li class="edu-item">
+              <div class="edu-star">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>
+              </div>
+              <div class="edu-content">
+                <strong>St. Mary's Convent High School</strong>
+                <span>Class X (ICSE) <span class="edu-tag">2010 - 2020</span></span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="right-boxes">
+          <div class="about-box">
+            <h3>Interests</h3>
+            <div class="pill-grid">
+              <span class="scrap-pill" style="background: var(--accent-yellow);">Gaming</span>
+              <span class="scrap-pill" style="background: var(--accent-pink);">Web Dev</span>
+              <span class="scrap-pill" style="background: var(--accent-blue); color: white;">Art & Crafts</span>
+              <span class="scrap-pill" style="background: var(--white);">UI/UX</span>
+            </div>
+          </div>
+          <div class="about-box">
+            <h3>Languages</h3>
+            <div class="pill-grid">
+              <span class="scrap-pill" style="background: var(--white);">English</span>
+              <span class="scrap-pill" style="background: var(--white);">Hindi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section reveal" id="contact">
+  <div class="cta-card">
+    <svg class="cta-icon" width="52" height="58" viewBox="0 0 52 58" fill="none">
+      <path d="M26 10 L26 34" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M20 14 L20 36" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 14 L32 36" stroke="white" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 36 C14 44 20 50 28 50 C36 50 42 44 42 36 L42 24 C42 22 40 20 38 20 C36 20 34 22 34 24 L34 22 C34 20 32 18 30 18 C28 18 26 20 26 22 L26 20 C26 18 24 16 22 16 C20 16 18 18 18 20 L18 18 C18 16 16 14 14 14 C12 14 10 16 10 18 L10 36 C10 44 16 50 24 50" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <p class="cta-small">Looking for a developer?</p>
+    <div class="cta-big">
+      <a href="mailto:ameeshawork04@gmail.com?subject=Hello&body=I'd like to connect!">Get in touch</a>
+    </div>
+  </div>
+</div>
+
+<div class="footer-links-row">
+  <a href="#work" class="footer-pill">works</a>
+  <a href="#about" class="footer-pill">about</a>
+  <a href="https://github.com/ameesha1524" target="_blank" class="footer-pill">github</a>
+  <a href="https://www.linkedin.com/in/" target="_blank" class="footer-pill">linkedIn</a>
+  <a href="mailto:ameeshawork04@gmail.com" target="_blank" class="footer-pill">email</a>
+</div>
+
+<div class="footer-links-row" style="padding-top:0;">
+    <p style="font-family:var(--sans); font-size: 0.9rem; opacity: 0.6;">© 2026 Ameesha Gupta. Built with Love & Code.</p>
+</div>
+
+<div class="flower-footer">
+  <div class="flower-grid" id="flowerGrid"></div>
+</div>
+
+<button id="aiChatBtn" style="position: fixed; bottom: 30px; right: 30px; width: 64px; height: 64px; border-radius: 50%; background: var(--accent-blue); border: 2px solid var(--blackk); box-shadow: 4px 4px 0 var(--blackk); cursor: pointer; z-index: 999; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--white)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+</button>
+
+<div id="aiChatWindow" style="position: fixed; bottom: 110px; right: 30px; width: 360px; height: 500px; background: var(--bg-cream); border: 2px solid var(--blackk); border-radius: 24px; box-shadow: 8px 8px 0 var(--blackk); z-index: 1000; display: none; flex-direction: column; overflow: hidden;">
+  <div style="background: var(--accent-pink); border-bottom: 2px solid var(--blackk); padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;">
+    <h3 style="font-family: var(--sans); font-size: 1.1rem; margin: 0; color: var(--blackk);">✨ Ameesha AI</h3>
+    <button id="aiCloseBtn" style="background: none; border: none; font-size: 1.5rem; color: var(--blackk); cursor: pointer; line-height: 1;">&times;</button>
+  </div>
+  <div id="aiChatBody" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+    <div class="chat-msg model">Hi! I'm Ameesha's AI assistant. Feel free to ask me anything about her skills, experience, or projects!</div>
+  </div>
+  <div style="padding: 16px; border-top: 2px solid var(--blackk); background: var(--white); display: flex; gap: 10px;">
+    <input type="text" id="aiChatInput" placeholder="Ask a question..." style="flex: 1; border: 2px solid var(--blackk); border-radius: 12px; padding: 10px 14px; font-family: var(--sans); outline: none;">
+    <button id="aiChatSubmit" style="background: var(--accent-blue); border: 2px solid var(--blackk); border-radius: 12px; padding: 0 16px; color: var(--white); font-weight: 700; cursor: pointer;">Send</button>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<script>
+// ── Scroll reveal ──
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+
+// ── Lenis & GSAP Initialization ──
+window.addEventListener("load", () => {
+  if (typeof Lenis !== 'undefined') {
+    const lenis = new Lenis({
+      duration: 0.8,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+      smooth: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault(); 
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) lenis.scrollTo(target); 
+      });
+    });
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => { lenis.raf(time * 1000) });
+      gsap.ticker.lagSmoothing(0, 0);
+
+      const pinSection = document.getElementById("gallery-pin");
+      const track = document.getElementById("gallery-track");
+
+      if (pinSection && track) {
+        function getScrollAmount() {
+          let trackWidth = track.scrollWidth;
+          return -(trackWidth - window.innerWidth + 96); 
+        }
+
+        const tween = gsap.to(track, {
+          x: getScrollAmount, 
+          ease: "none" 
+        });
+
+        ScrollTrigger.create({
+          trigger: pinSection,
+          start: "center center",
+          end: () => `+=${getScrollAmount() * -1}`, 
+          pin: true, 
+          animation: tween,
+          scrub: 1, 
+          invalidateOnRefresh: true 
+        });
+      }
+    }
+  }
+});
+
+// ── Draggable Polaroid Logic ──
+const slider = document.getElementById('polaroidSlider');
+if (slider) {
+  const originalCards = Array.from(slider.querySelectorAll('.polaroid-card'));
+  const taglinesData = originalCards.map(card => ({
+      title: card.getAttribute('data-title') || '',
+      desc: card.getAttribute('data-desc') || ''
+  }));
+
+  originalCards.forEach(card => {
+    let clone = card.cloneNode(true);
+    slider.appendChild(clone);
+  });
+
+  const cards = document.querySelectorAll('.polaroid-card');
+  const N = originalCards.length; 
+  
+  let progress = 2; 
+  let targetProgress = 2;
+  let isDragging = false;
+  let startX = 0;
+
+  slider.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    slider.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const delta = (e.clientX - startX) * 0.008; 
+    targetProgress -= delta;
+    startX = e.clientX;
+  });
+
+  window.addEventListener('pointerup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    slider.style.cursor = 'grab';
+    targetProgress = Math.round(targetProgress);
+  });
+  
+  window.addEventListener('pointerleave', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    slider.style.cursor = 'grab';
+    targetProgress = Math.round(targetProgress);
+  });
+
+  const dynTitle = document.getElementById('dynTitle');
+  const dynDesc = document.getElementById('dynDesc');
+  const dynWrapper = dynTitle ? dynTitle.parentElement : null;
+
+  function renderPolaroids() {
+    progress += (targetProgress - progress) * 0.08; 
+    
+    const R = 3000; 
+    const spacing = 350; 
+    const degreeStep = 15; 
+
+    cards.forEach((card, i) => {
+      let rawOffset = i - progress;
+      let offset = rawOffset - N * Math.round(rawOffset / N);
+      let x = offset * spacing;
+      let y = 0;
+
+      if (Math.abs(x) < R) {
+          y = R - Math.sqrt(R * R - x * x);
+      } else {
+          y = R;
+      }
+
+      let rot = offset * degreeStep; 
+      let scale = Math.max(0.7, 1 - Math.abs(offset) * 0.05);
+      
+      let opacity = 1;
+      if (Math.abs(offset) > 2.2) {
+          opacity = Math.max(0, 1 - (Math.abs(offset) - 2.2) * 2);
+      }
+
+      let z = 100 - Math.abs(Math.round(offset)); 
+      card.style.transform = `translate(-50%, -50%) translate(${x}px, ${y}px) rotate(${rot}deg) scale(${scale})`;
+      card.style.zIndex = z;
+      card.style.opacity = opacity;
+      card.style.pointerEvents = Math.abs(offset) > 2.5 ? 'none' : 'auto';
+    });
+
+    if (dynWrapper) {
+      let centerIndex = (Math.round(progress) % N + N) % N; 
+      let centerDist = Math.abs(progress - Math.round(progress)); 
+      let textOpacity = Math.max(0, 1 - centerDist * 2.5); 
+
+      if (taglinesData[centerIndex]) {
+          dynTitle.textContent = taglinesData[centerIndex].title;
+          dynDesc.textContent = taglinesData[centerIndex].desc;
+          dynWrapper.style.opacity = textOpacity;
+      }
+    }
+
+    requestAnimationFrame(renderPolaroids);
+  }
+  renderPolaroids();
+}
+
+// ── Flower grid footer ──
+const gridColors = ['#e5362b', '#00a0d6', '#ffe77e', '#fc8da1', '#AECF8E'];
+
+function Flower(petals, petalColor, centerColor, size) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', size); svg.setAttribute('height', size);
+  svg.setAttribute('viewBox', '-4 -4 108 108');
+  const g = document.createElementNS(ns, 'g');
+  g.setAttribute('transform', 'translate(50,50)');
+  const r = 26, ry = 18;
+  for (let i = 0; i < petals; i++) {
+    const el = document.createElementNS(ns, 'ellipse');
+    el.setAttribute('rx', ry); el.setAttribute('ry', r);
+    el.setAttribute('fill', petalColor);
+    el.setAttribute('transform', `rotate(${(360/petals)*i}) translate(0,-${r})`);
+    g.appendChild(el);
+  }
+  const center = document.createElementNS(ns, 'circle');
+  center.setAttribute('r', '14'); center.setAttribute('fill', centerColor);
+  g.appendChild(center);
+  svg.appendChild(g);
+  return svg;
+}
+
+const grid = document.getElementById('flowerGrid');
+const cols = 11, rows = 7;
+const taglinePos = 3 * cols + 4; 
+
+for (let i = 0; i < cols * rows; i++) {
+  if (i === taglinePos) {
+    const div = document.createElement('div');
+    div.className = 'flower-grid-item tagline-cell';
+    div.style.gridColumn = 'span 3';
+    div.innerHTML = 'Clean code is always<br>hidden in plain sight.';
+    grid.appendChild(div);
+    i += 2; 
+    continue;
+  }
+
+  const div = document.createElement('div');
+  div.className = 'flower-grid-item';
+
+  const pc = gridColors[Math.floor(Math.random() * gridColors.length)];
+  let cc;
+  if (pc === '#e5362b') cc = '#ffffff';
+  else if (pc === '#00a0d6') cc = '#ffe77e';
+  else if (pc === '#ffe77e') cc = '#e5362b';
+  else if (pc === '#fc8da1') cc = '#00a0d6';
+  else if (pc === '#AECF8E') cc = '#e5362b';
+  else cc = '#ffffff';
+
+  const petals = Math.random() > 0.5 ? 8 : 6;
+  const hollow = Math.random() > 0.5;
+  const finalCenter = hollow ? 'var(--bg-cream)' : cc;
+
+  div.appendChild(Flower(petals, pc, finalCenter, 88));
+  grid.appendChild(div);
+}
+
+// ── Gemini API Chat Logic ──
+const apiKey = ""; 
+const endpointUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+const aiChatBtn = document.getElementById('aiChatBtn');
+const aiChatWindow = document.getElementById('aiChatWindow');
+const aiCloseBtn = document.getElementById('aiCloseBtn');
+const aiChatInput = document.getElementById('aiChatInput');
+const aiChatSubmit = document.getElementById('aiChatSubmit');
+const aiChatBody = document.getElementById('aiChatBody');
+
+let chatHistory = [];
+
+const systemInstruction = {
+  parts: [{
+    text: "You are the personal AI assistant for Ameesha Gupta's software engineering portfolio website. Ameesha is a pre-final year CS engineering student at VIT (Vellore Institute of Technology) specializing in Artificial Intelligence and Machine Learning. Her current CGPA is 8.56. Her skills include: Python, Java, JavaScript (ES6+), React.js, Node.js, SQL, PostgreSQL, NLP, Machine Learning (Random Forest, SVM), Supabase, Flask, Figma, and AWS. Her projects include: 'EduPredict' (ML ensemble system using Google Gemini 2.0, 94% accuracy), 'Shield' (Geospatial Zero-Trust System with MFA and Haversine formula), and 'Cake Factory' (Real-Time E-Commerce SPA using React and Supabase). Her experience: Frontend and UI/UX Intern at Queues (June-Dec 2025). Answer questions politely, professionally, and enthusiastically. Keep answers relatively short (1-3 sentences) unless asked for details. If asked something completely unrelated to Ameesha, politely redirect the conversation back to her skills or experience."
+  }]
+};
+
+if (aiChatBtn && aiChatWindow && aiCloseBtn) {
+  aiChatBtn.addEventListener('click', () => { aiChatWindow.classList.add('open'); });
+  aiCloseBtn.addEventListener('click', () => { aiChatWindow.classList.remove('open'); });
+}
+
+async function fetchWithRetry(url, options, maxRetries = 5) {
+  let delay = 1000;
+  for (let i = 0; i < maxRetries; i++) {
+    try {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      if (i === maxRetries - 1) throw error;
+      await new Promise(res => setTimeout(res, delay));
+      delay *= 2;
+    }
+  }
+}
+
+function appendMessage(text, role) {
+  const msgDiv = document.createElement('div');
+  msgDiv.className = `chat-msg ${role}`;
+  msgDiv.textContent = text;
+  aiChatBody.appendChild(msgDiv);
+  aiChatBody.scrollTop = aiChatBody.scrollHeight;
+}
+
+function appendLoader() {
+  const loaderDiv = document.createElement('div');
+  loaderDiv.className = 'chat-msg model loader';
+  loaderDiv.id = 'chatLoader';
+  loaderDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+  aiChatBody.appendChild(loaderDiv);
+  aiChatBody.scrollTop = aiChatBody.scrollHeight;
+}
+
+function removeLoader() {
+  const loader = document.getElementById('chatLoader');
+  if (loader) loader.remove();
+}
+
+async function handleChatSubmit() {
+  const text = aiChatInput.value.trim();
+  if (!text) return;
+  appendMessage(text, 'user');
+  aiChatInput.value = '';
+  chatHistory.push({ role: 'user', parts: [{ text: text }] });
+  appendLoader();
+  const payload = { contents: chatHistory, systemInstruction: systemInstruction };
+  try {
+    const result = await fetchWithRetry(endpointUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    removeLoader();
+    const botText = result.candidates?.[0]?.content?.parts?.[0]?.text || "I'm having trouble thinking right now. Please try again.";
+    appendMessage(botText, 'model');
+    chatHistory.push({ role: 'model', parts: [{ text: botText }] });
+  } catch (error) {
+    removeLoader();
+    const errorDiv = document.createElement('div');
+    errorDiv.className = `chat-msg error`;
+    errorDiv.textContent = "Error connecting to AI. Please try again later.";
+    aiChatBody.appendChild(errorDiv);
+    aiChatBody.scrollTop = aiChatBody.scrollHeight;
+    chatHistory.pop(); 
+  }
+}
+
+if(aiChatSubmit && aiChatInput) {
+  aiChatSubmit.addEventListener('click', handleChatSubmit);
+  aiChatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleChatSubmit(); });
+}
+</script>
+</body>
+</html>
