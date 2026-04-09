@@ -56,7 +56,7 @@ nav {
   display: flex; align-items: center; justify-content: center; gap: 52px;
   padding: 20px 48px;
   background: transparent;
-  flex-wrap: wrap; /* Responsive wrapping */
+  flex-wrap: wrap;
 }
 .nav-link {
   font-family: var(--sans); font-size: 1rem; font-weight: 500;
@@ -125,7 +125,7 @@ nav {
 }
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(3rem, 10vw, 5.8rem); /* Made highly fluid for mobile */
+  font-size: clamp(3rem, 10vw, 5.8rem);
   font-weight: 400; line-height: 1.1; letter-spacing: 0.02em;
   margin-bottom: 26px;
   color: #000000;
@@ -202,7 +202,7 @@ nav {
   height: 400px;
   display: flex; align-items: center; justify-content: center;
   border: 2px solid var(--black);
-  max-width: 80vw; /* Keeps items manageable on mobile */
+  max-width: 80vw;
 }
 .gallery-logo {
   height: 140px; 
@@ -256,7 +256,7 @@ nav {
 .exp-desc li { margin-bottom: 8px; }
 
 /* ════════════════════════════════
-   SELECTED PROJECTS — POSTER STYLE
+   SELECTED PROJECTS
 ════════════════════════════════ */
 .poster-grid {
   display: grid;
@@ -294,7 +294,6 @@ nav {
   min-height: 480px;
 }
 
-/* ── AWESOME HOVER PHYSICS FOR POSTER CARDS ── */
 .poster-graphics {
   position: absolute;
   inset: 0;
@@ -304,7 +303,7 @@ nav {
 }
 
 .poster-card:hover .poster-graphics {
-  opacity: 0.08; /* Blends nicely into the background */
+  opacity: 0.08; 
   filter: blur(4px);
   transform: scale(0.95);
 }
@@ -313,22 +312,22 @@ nav {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -35%); /* Starts slightly lower */
+  transform: translate(-50%, -35%); 
   width: 85%;
   font-family: var(--sans);
-  font-size: 1.35rem; /* Larger and more readable */
+  font-size: 1.35rem; 
   font-weight: 500;
   line-height: 1.5;
   text-align: center;
   z-index: 2;
-  opacity: 0; /* Hidden by default */
-  pointer-events: none; /* Allows clicks to pass through */
+  opacity: 0; 
+  pointer-events: none; 
   transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .poster-card:hover .poster-desc {
   opacity: 1;
-  transform: translate(-50%, -50%); /* Floats perfectly into the middle */
+  transform: translate(-50%, -50%); 
 }
 
 .poster-huge-text {
@@ -411,7 +410,7 @@ nav {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  pointer-events: auto; /* Ensures it's clickable */
+  pointer-events: auto; 
 }
 .card-link-btn:hover {
   transform: translateY(-2px);
@@ -441,7 +440,7 @@ nav {
   padding: 24px 28px;
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
   margin-top: 14px;
-  flex-wrap: wrap; /* Ensure text and button wrap on small screens */
+  flex-wrap: wrap; 
 }
 .case-study-bar p { font-size: 1.05rem; font-weight: 500; color: var(--black); line-height: 1.5; max-width: 400px; }
 .case-study-btn {
@@ -481,7 +480,7 @@ nav {
   justify-content: center;
   margin-top: 40px;
   cursor: grab;
-  touch-action: pan-y; /* Crucial for touch devices - allows scrolling past it */
+  touch-action: pan-y; 
 }
 
 .drag-slider:active {
@@ -550,7 +549,7 @@ nav {
   text-align: center;
   margin-top: 10px;
   margin-bottom: 10px;
-  min-height: 160px; /* Allows for multi-line paragraphs without page jumping */
+  min-height: 160px; 
   will-change: opacity; 
 }
 
@@ -714,7 +713,7 @@ nav {
 .footer-links-row {
   display: flex; justify-content: center; gap: 10px;
   padding: 40px 48px;
-  flex-wrap: wrap; /* Better for small screens */
+  flex-wrap: wrap; 
 }
 .footer-pill {
   padding: 16px 28px;
@@ -726,19 +725,38 @@ nav {
 }
 .footer-pill:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--black); }
 
-/* FLOWER FOOTER */
-.flower-footer { padding: 20px 32px 60px; position: relative; overflow: hidden; }
-.flower-grid {
-  display: grid; grid-template-columns: repeat(11, 1fr);
-  gap: 18px; position: relative;
+/* ════════════════════════════════
+   FLOWER FOOTER (REDESIGNED)
+════════════════════════════════ */
+.flower-footer { 
+  padding: 60px 24px 80px; 
+  position: relative; 
+  background: var(--bg-cream); 
 }
-.flower-grid-item { display: flex; align-items: center; justify-content: center; }
+.flower-grid {
+  display: grid; 
+  gap: 18px; 
+  position: relative;
+  /* JS will control the columns dynamically */
+}
+.flower-grid-item { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
 .tagline-cell {
-  grid-column: span 3; font-family: var(--serif); font-style: italic;
-  font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.2; text-align: center;
-  color: var(--black); padding: 8px;
-  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); 
+  font-style: italic;
+  font-size: clamp(2.2rem, 5vw, 3.2rem); /* Nice and big again! */
+  line-height: 1.2; 
+  text-align: center;
+  color: var(--ink); 
+  padding: 8px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
   letter-spacing: -0.01em; 
+  /* NO borders, NO shadows, NO background boxes */
 }
 
 /* ════════════════════════════════
@@ -773,12 +791,12 @@ nav {
 /* 1. Touch Devices (No Hover fallback for Project Cards) */
 @media (hover: none), (max-width: 900px) {
   .poster-graphics {
-    opacity: 0.1 !important; /* Forces graphics to stay faded so text is legible */
+    opacity: 0.1 !important; 
     filter: blur(2px) !important;
     transform: scale(0.95) !important;
   }
   .poster-desc {
-    opacity: 1 !important; /* Forces text to always be visible */
+    opacity: 1 !important; 
     transform: translate(-50%, -50%) !important;
     font-size: 1.15rem;
     width: 90%;
@@ -794,41 +812,32 @@ nav {
   
   .work-section, .drag-section, .about-scrapbook, .cta-section { padding-left: 20px; padding-right: 20px; }
   
-  /* Stack Projects */
   .poster-grid { grid-template-columns: 1fr; }
   .poster-card { min-height: 420px; padding: 24px; }
   .poster-huge-text { font-size: clamp(5rem, 25vw, 10rem); }
   .mock-landscape { width: 90%; right: 5%; }
   
-  /* Stack Experience */
   .experience-card { flex-direction: column; padding: 32px 24px; gap: 24px; }
   .exp-icon { width: 80px; height: 80px; }
   .exp-header { flex-direction: column; gap: 4px; }
   
-  /* Stack Scrapbook */
   .scrapbook-container { flex-direction: column; align-items: center; gap: 40px; }
   .about-grid-layout { grid-template-columns: 1fr; gap: 24px; }
   .new-badge-container { width: 300px; }
-  
-  .flower-grid { grid-template-columns: repeat(5, 1fr); }
-  .tagline-cell { grid-column: span 5; margin-bottom: 20px; }
 }
 
 /* 3. Dedicated Phone Adjustments */
 @media (max-width: 600px) {
-  .flower-left-wrap, .flower-right-wrap { display: none; } /* Hide floating flowers to reduce clutter on tiny screens */
+  .flower-left-wrap, .flower-right-wrap { display: none; } 
   
-  /* Make Slider Shorter and Cards Smaller */
   .drag-slider { height: 420px; margin-top: 20px; }
   .polaroid-card { width: 200px; height: 280px; padding: 16px 16px 80px 16px; box-shadow: 4px 4px 0 rgba(0,0,0,0.1); }
   .drag-arc-line { display: none; }
   .polaroid-caption { font-size: 1rem; bottom: 20px; right: 16px; }
 
-  /* Reduce Padding */
   .scrapbook-bio { padding: 20px; }
   .about-box { padding: 16px; }
   
-  /* Adjust AI Chat Widget for mobile */
   #aiChatWindow { width: 90vw; height: 60vh; right: 5vw; bottom: 100px; }
   #aiChatBtn { width: 56px; height: 56px; right: 20px; bottom: 20px; }
 }
@@ -851,8 +860,9 @@ nav {
 <section class="hero">
   <div class="flower-left-wrap">
     <div class="flower-left-spin">
-      <svg viewBox="0 0 480 500" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(240,250)">
+      <!-- FIXED VIEWBOX SO PETALS DON'T CLIP -->
+      <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(260,260)">
           <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(0) translate(0,-118)"/>
           <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(45) translate(0,-118)"/>
           <ellipse rx="80" ry="132" fill="#00a0d6" transform="rotate(90) translate(0,-118)"/>
@@ -869,8 +879,9 @@ nav {
 
   <div class="flower-right-wrap">
     <div class="flower-right-spin">
-      <svg viewBox="0 0 510 530" xmlns="http://www.w3.org/2000/svg">
-        <g transform="translate(255,265)">
+      <!-- FIXED VIEWBOX SO PETALS DON'T CLIP -->
+      <svg viewBox="0 0 540 540" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(270,270)">
           <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(0) translate(0,-122)"/>
           <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(40) translate(0,-122)"/>
           <ellipse rx="86" ry="138" fill="#fc8da1" transform="rotate(80) translate(0,-122)"/>
@@ -978,16 +989,12 @@ nav {
   </div>
 </section>
 
-<!-- ============================================== -->
-<!-- REDESIGNED SELECTED PROJECTS (POSTER STYLE)    -->
-<!-- ============================================== -->
 <section class="work-section" id="work" style="padding-top: 40px;">
   <h2 class="work-title reveal">Selected Projects</h2>
   <p class="work-subtitle reveal">Building everything from high-performance machine learning models to fully integrated real-time web applications. Here are a few technical challenges I've tackled.</p>
 
   <div class="poster-grid reveal">
     <div class="poster-card pink-bg">
-      <!-- Graphics fade and blur on hover -->
       <div class="poster-graphics">
         <div class="mock-cloud" style="width: 130px; height: 64px; top: 120px; left: -40px;"></div>
         <div class="mock-cloud" style="width: 90px; height: 46px; top: 320px; right: 20px;"></div>
@@ -1004,7 +1011,6 @@ nav {
         </div>
       </div>
       
-      <!-- Description flies in on hover -->
       <div class="poster-desc">
         A geospatial zero-trust ecosystem featuring multi-factor authentication and haversine calculations.
       </div>
@@ -1117,7 +1123,6 @@ nav {
 
 <section class="about-scrapbook" id="about">
   <div class="scrapbook-container reveal">
-    <!-- Left Column: Frame ID -->
     <div class="new-badge-container">
       <div class="badge-clip">
         <svg width="40" height="60" viewBox="0 0 30 50" fill="none">
@@ -1154,7 +1159,6 @@ nav {
       </div>
     </div>
 
-    <!-- Right Column: Bio and Grid -->
     <div class="scrapbook-content">
       <h2 class="scrapbook-title">Behind the terminal</h2>
       <div class="scrapbook-bio">
@@ -1162,7 +1166,6 @@ nav {
       </div>
 
       <div class="about-grid-layout">
-        <!-- Education Box -->
         <div class="about-box">
           <h3>Education</h3>
           <ul class="edu-list">
@@ -1197,7 +1200,6 @@ nav {
           </ul>
         </div>
 
-        <!-- Interests & Languages Col -->
         <div class="right-boxes">
           <div class="about-box">
             <h3>Interests</h3>
@@ -1248,6 +1250,9 @@ nav {
     <p style="font-family:var(--sans); font-size: 0.9rem; opacity: 0.6;">© 2026 Ameesha Gupta. Built with Love & Code.</p>
 </div>
 
+<!-- ========================================== -->
+<!-- PERFECTED NATIVE FLOWER GRID NO BOXES      -->
+<!-- ========================================== -->
 <div class="flower-footer">
   <div class="flower-grid" id="flowerGrid"></div>
 </div>
@@ -1401,10 +1406,9 @@ if (slider) {
   function renderPolaroids() {
     progress += (targetProgress - progress) * 0.08; 
     
-    // RESPONSIVE DRAG MATH
     const isMobile = window.innerWidth < 768;
-    const R = isMobile ? 1200 : 3000; // Flatter arc on phones so cards aren't offscreen
-    const spacing = isMobile ? window.innerWidth * 0.70 : 350; // Dynamic spacing for phones
+    const R = isMobile ? 1200 : 3000; 
+    const spacing = isMobile ? window.innerWidth * 0.70 : 350; 
     const degreeStep = 15; 
 
     cards.forEach((card, i) => {
@@ -1451,65 +1455,92 @@ if (slider) {
   renderPolaroids();
 }
 
-// ── Flower grid footer ──
-const gridColors = ['#e5362b', '#00a0d6', '#ffe77e', '#fc8da1', '#AECF8E'];
+// ── Perfect Dynamic Flower grid footer ──
+function renderFlowerGrid() {
+  const grid = document.getElementById('flowerGrid');
+  if(!grid) return;
+  
+  grid.innerHTML = ''; 
 
-function Flower(petals, petalColor, centerColor, size) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', size); svg.setAttribute('height', size);
-  svg.setAttribute('viewBox', '-4 -4 108 108');
-  const g = document.createElementNS(ns, 'g');
-  g.setAttribute('transform', 'translate(50,50)');
-  const r = 26, ry = 18;
-  for (let i = 0; i < petals; i++) {
-    const el = document.createElementNS(ns, 'ellipse');
-    el.setAttribute('rx', ry); el.setAttribute('ry', r);
-    el.setAttribute('fill', petalColor);
-    el.setAttribute('transform', `rotate(${(360/petals)*i}) translate(0,-${r})`);
-    g.appendChild(el);
-  }
-  const center = document.createElementNS(ns, 'circle');
-  center.setAttribute('r', '14'); center.setAttribute('fill', centerColor);
-  g.appendChild(center);
-  svg.appendChild(g);
-  return svg;
-}
+  const gridColors = ['#e5362b', '#00a0d6', '#ffe77e', '#fc8da1', '#AECF8E'];
 
-const grid = document.getElementById('flowerGrid');
-const cols = 11, rows = 7;
-const taglinePos = 3 * cols + 4; 
-
-for (let i = 0; i < cols * rows; i++) {
-  if (i === taglinePos) {
-    const div = document.createElement('div');
-    div.className = 'flower-grid-item tagline-cell';
-    div.style.gridColumn = 'span 3';
-    div.innerHTML = 'Clean code is always<br>hidden in plain sight.';
-    grid.appendChild(div);
-    i += 2; 
-    continue;
+  function Flower(petals, petalColor, centerColor, size) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', size); svg.setAttribute('height', size);
+    svg.setAttribute('viewBox', '-4 -4 108 108');
+    const g = document.createElementNS(ns, 'g');
+    g.setAttribute('transform', 'translate(50,50)');
+    const r = 26, ry = 18;
+    for (let i = 0; i < petals; i++) {
+      const el = document.createElementNS(ns, 'ellipse');
+      el.setAttribute('rx', ry); el.setAttribute('ry', r);
+      el.setAttribute('fill', petalColor);
+      el.setAttribute('transform', `rotate(${(360/petals)*i}) translate(0,-${r})`);
+      g.appendChild(el);
+    }
+    const center = document.createElementNS(ns, 'circle');
+    center.setAttribute('r', '14'); center.setAttribute('fill', centerColor);
+    g.appendChild(center);
+    svg.appendChild(g);
+    return svg;
   }
 
-  const div = document.createElement('div');
-  div.className = 'flower-grid-item';
+  // Calculate grid size based on screen width
+  const isMobile = window.innerWidth <= 900;
+  const cols = isMobile ? 5 : 11;
+  const rows = isMobile ? 9 : 7; 
+  
+  // Tell CSS exactly how many columns to draw
+  grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
 
-  const pc = gridColors[Math.floor(Math.random() * gridColors.length)];
-  let cc;
-  if (pc === '#e5362b') cc = '#ffffff';
-  else if (pc === '#00a0d6') cc = '#ffe77e';
-  else if (pc === '#ffe77e') cc = '#e5362b';
-  else if (pc === '#fc8da1') cc = '#00a0d6';
-  else if (pc === '#AECF8E') cc = '#e5362b';
-  else cc = '#ffffff';
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      
+      // Calculate the exact center mathematically
+      let textSpot = false;
+      if (!isMobile && r === 3 && c === 4) textSpot = true; 
+      if (isMobile && r === 4 && c === 1) textSpot = true;
 
-  const petals = Math.random() > 0.5 ? 8 : 6;
-  const hollow = Math.random() > 0.5;
-  const finalCenter = hollow ? 'var(--bg-cream)' : cc;
+      // If we are in the center, drop the text and skip the next 2 flower cells!
+      if (textSpot) {
+        const div = document.createElement('div');
+        div.className = 'flower-grid-item tagline-cell';
+        div.style.gridColumn = 'span 3';
+        div.innerHTML = 'Clean code is always<br>hidden in plain sight.';
+        grid.appendChild(div);
+        c += 2; 
+        continue;
+      }
 
-  div.appendChild(Flower(petals, pc, finalCenter, 88));
-  grid.appendChild(div);
+      // Otherwise, draw a flower normally
+      const div = document.createElement('div');
+      div.className = 'flower-grid-item';
+      const pc = gridColors[Math.floor(Math.random() * gridColors.length)];
+      let cc = '#ffffff';
+      if (pc === '#e5362b') cc = '#ffffff';
+      else if (pc === '#00a0d6') cc = '#ffe77e';
+      else if (pc === '#ffe77e') cc = '#e5362b';
+      else if (pc === '#fc8da1') cc = '#00a0d6';
+      else if (pc === '#AECF8E') cc = '#e5362b';
+
+      const petals = Math.random() > 0.5 ? 8 : 6;
+      const hollow = Math.random() > 0.5;
+      const finalCenter = hollow ? 'var(--bg-cream)' : cc;
+
+      div.appendChild(Flower(petals, pc, finalCenter, 88));
+      grid.appendChild(div);
+    }
+  }
 }
+
+// Call on load and automatically fix itself if user resizes the window
+renderFlowerGrid();
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderFlowerGrid, 200);
+});
 
 // ── Gemini API Chat Logic ──
 const apiKey = ""; 
